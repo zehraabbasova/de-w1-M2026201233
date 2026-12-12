@@ -1,0 +1,10 @@
+# virtual mühit
+.venv/
+__pycache__/
+*.pyc
+
+# data faylları yüklənmir (tapşırıq qaydası)
+data/
+*.csv
+*.jsonl
+*.parquet
