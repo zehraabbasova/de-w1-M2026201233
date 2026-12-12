@@ -13,7 +13,7 @@ Zəhra Abbasova · Tələbə ID: 2026201233 · Qrup: M656a
 | Parquet snappy | 12.00 | 3.89 | 0.17 | < 0.01 |
 | Parquet zstd | 6.79 | 3.13 | 0.04 | < 0.01 |
 
-Mənim datamda **Parquet zstd** ən səmərəlidir: CSV-dən 7.1 dəfə, snappy-dən 43% kiçikdir (6.79 vs 12.00 MB), tam oxunması JSON Lines-dan təxminən 49 dəfə sürətlidir (0.04 vs 1.95 s). JSON Lines CSV-dən 2.4 dəfə böyükdür (116.76 vs 48.49 MB), çünki hər sətirdə bütün sütun adları təkrar yazılır. Parquet isə sütunlu saxlayır: metadata-ya görə fayl 12 row group-dan ibarətdir, `amount` sütunu ZSTD ilə sıxılıb və RLE_DICTIONARY kodlaşdırmasından istifadə edir; `amount` yalnız 282 462 baytdan 217 438 bayta (77%) düşüb, yəni əsas qazanc, çox güman ki, təkrarlanan mətn sütunlarından gəlir (bunu sütun-sütun ölçməmişəm). Yalnız `amount` oxunması Parquet-də saniyənin yüzdə birindən azdır, JSON Lines-da isə 1.92 s, çünki JSON-da hər sətir tam parse olunmalıdır.
+Mənim datamda **Parquet zstd** ən səmərəlidir: CSV-dən 7.1 dəfə, snappy-dən 43% kiçikdir (6.79 vs 12.00 MB), tam oxunması JSON Lines-dan təxminən 49 dəfə sürətlidir (0.04 vs 1.95 s). JSON Lines CSV-dən 2.4 dəfə böyükdür (116.76 vs 48.49 MB), çünki hər sətirdə bütün sütun adları təkrar yazılır. Parquet isə sütunlu saxlayır: metadata-ya görə fayl 12 row group-dan ibarətdir, `amount` sütunu ZSTD ilə sıxılıb və RLE_DICTIONARY kodlaşdırmasından istifadə edir; `amount` birinci row group-da cəmi 282 462 baytdan 217 438 bayta (77%) düşüb, yəni əsas qazanc, çox güman ki, təkrarlanan mətn sütunlarından gəlir (bunu sütun-sütun ölçməmişəm). Yalnız `amount` oxunması Parquet-də saniyənin yüzdə birindən azdır, JSON Lines-da isə 1.92 s, çünki JSON-da hər sətir tam parse olunmalıdır.
 
 ## (b) `store`-da vergül
 
