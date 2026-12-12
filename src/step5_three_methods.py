@@ -7,7 +7,6 @@ Daxili rejim:  python src/step5_three_methods.py <ID> --method stream|pandas|duc
 """
 import collections
 import json
-import resource
 import statistics
 import subprocess
 import sys
@@ -15,6 +14,16 @@ import time
 import tracemalloc
 
 from common import COL_AMOUNT, COL_CATEGORY, COL_STORE, csv_path, get_id, parse_amount
+
+
+def peak_rss_mb():
+    """Prosesin maksimum RAM-ı (MB). Linux/Mac: resource, Windows: psutil."""
+    try:
+        import resource
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    except ImportError:
+        import psutil
+        return psutil.Process().memory_info().peak_wset / 1024 / 1024
 
 
 def m_stream(sid):
@@ -68,10 +77,10 @@ def run_child(sid, method):
     totals, bad = METHODS[method](sid)
     elapsed = time.perf_counter() - t0
     _, peak = tracemalloc.get_traced_memory()
-    rss_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024  # Linux: KB -> MB
+    rss_mb = peak_rss_mb()
     out = {c + "||" + s: round(v, 2) for (c, s), v in totals.items()}
     print(json.dumps({"time": elapsed, "tracemalloc_mb": peak / 1024 / 1024,
-                      "rss_mb": rss_mb, "bad": bad, "result": out}, ensure_ascii=False))
+                      "rss_mb": rss_mb, "bad": bad, "result": out}))
 
 
 def main():
@@ -84,7 +93,7 @@ def main():
         runs = []
         for _ in range(3):
             p = subprocess.run([sys.executable, __file__, sid, "--method", m],
-                               capture_output=True, text=True, check=True)
+                               capture_output=True, text=True, encoding="utf-8", check=True)
             runs.append(json.loads(p.stdout.strip().splitlines()[-1]))
         results[m] = runs[-1]
         summary[m] = (statistics.mean(r["time"] for r in runs),
