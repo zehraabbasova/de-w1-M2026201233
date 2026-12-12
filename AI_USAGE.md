@@ -1,7 +1,5 @@
 # AI istifadəsi
 
-Bu tapşırıqda Claude (Anthropic) istifadə etmişəm.
+Claude (Anthropic) istifadə etmişəm: skriptlərin yazılması və xətaların düzəldilməsi, addım-addım təlimat, REPORT.md və DECISIONS.md mətnlərinin hazırlanması.
 
-- **Harada:** `src/` skriptlərinin ilkin variantı (oxuma, format çevirmə, üç üsulun müqayisəsi), hesabat və qərar jurnalı şablonları, addım-addım iş planı, Windows xətasının düzəlişi (`resource` modulu), çevrilməyən sətirlərin sayılması.
-- **Necə:** tapşırıq mətnini və terminal çıxışlarımı verib kod və izah istədim.
-- **Mənim işim:** generatoru öz ID-mlə işə saldım, bütün skriptləri və ölçmələri öz kompüterimdə apardım, ekran görüntülərini özüm aldım, hesabatdakı rəqəmlər öz çıxışlarımdandır.
+Skriptləri və ölçmələri öz kompüterimdə işlətdim, ekran görüntülərini özüm aldım. Rəqəmlər öz çıxışlarımdandır.
