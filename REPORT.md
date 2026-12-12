@@ -1,6 +1,6 @@
 # Həftə 1 — Hesabat
 
-Zəhra Abbasova · Tələbə ID: 2026201233 · Qrup: M656a
+Zəhra Abbasova · Tələbə ID: 2026201233 · Qrup: M656tr3
 
 **Data:** `sales_2026201233.csv` — 1 164 127 data sətri (başlıqla 1 164 128, `wc -l`), 48.49 MB; 6 kateqoriya × 4 mağaza = 24 qrup. Bütün müddətlər öz kompüterimdə (Windows, Python 3.13.17) 3 ölçmənin ortasıdır.
 
